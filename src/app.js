@@ -1,10 +1,11 @@
-const express =  require('express');
-const cors =  require('cors');
+const express = require('express');
+const cors = require('cors');
+const path = require('path');
 
 const app = express();
-const clientOrigin =process.env.CLIENT_ORIGIN;
+const clientOrigin = process.env.CLIENT_ORIGIN;
 
-if(clientOrigin){
+if (clientOrigin) {
     app.use(cors({
         origin: clientOrigin
     }));
@@ -15,5 +16,6 @@ if(clientOrigin){
 // }));
 
 app.use(express.json());
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, '', 'public', 'index.html')));
 
 module.exports = app;
